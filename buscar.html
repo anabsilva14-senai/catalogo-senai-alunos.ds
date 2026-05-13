@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscar - PetSolutions</title>
+    <link rel="stylesheet" href="frontend/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container-buscar">
+        <h1><i class="fas fa-search"></i> Buscar Agendamentos</h1>
+        
+        <div class="formulario-busca">
+            <div class="tipo-busca">
+                <label>
+                    <input type="radio" name="tipoBusca" value="id" checked>
+                    <span>Por ID</span>
+                </label>
+                <label>
+                    <input type="radio" name="tipoBusca" value="cliente">
+                    <span>Por Nome do Cliente</span>
+                </label>
+                <label>
+                    <input type="radio" name="tipoBusca" value="pet">
+                    <span>Por Nome do Pet</span>
+                </label>
+            </div>
+            
+            <div class="campo-busca">
+                <input type="text" id="termoBusca" placeholder="Digite o termo da busca...">
+                <button onclick="realizarBusca()" class="btn-buscar">
+                    <i class="fas fa-search"></i>
+                    Buscar
+                </button>
+            </div>
+            
+            <div class="dica-busca">
+                <p><i class="fas fa-lightbulb"></i> Dica: Para busca por ID, digite apenas números</p>
+            </div>
+        </div>
+        
+        <div class="resultados-busca" id="resultadosBusca">
+            <!-- Resultados serão exibidos aqui -->
+        </div>
+        
+        <div class="botoes-busca">
+            <a href="menu_consultar.html" class="btn-voltar-busca">
+                <i class="fas fa-arrow-left"></i>
+                Voltar
+            </a>
+            
+            <button onclick="limparBusca()" class="btn-limpar-busca">
+                <i class="fas fa-eraser"></i>
+                Limpar
+            </button>
+        </div>
+        
+        <footer>
+            <p><i class="fas fa-paw"></i> PetSolutions - Sistema de Busca</p>
+        </footer>
+    </div>
+
+    <script>
+        async function realizarBusca() {
+            const tipo = document.querySelector('input[name="tipoBusca"]:checked').value;
+            const termo = document.getElementById('termoBusca').value.trim();
+            
+            if (!termo) {
+                alert('Por favor, digite um termo para buscar');
+                return;
+            }
+            
+            try {
+                let url;
+                if (tipo === 'id') {
+                    if (!/^\d+$/.test(termo)) {
+                        alert('Para busca por ID, digite apenas números');
+                        return;
+                    }
+                    url = `http://localhost:3000/listar/id/${termo}`;
+                } else if (tipo === 'cliente') {
+                    url = `http://localhost:3000/listar/nome/${encodeURIComponent(termo)}`;
+                } else if (tipo === 'pet') {
+                    url = `http://localhost:3000/listar/pet/${encodeURIComponent(termo)}`;
+                }
+                
+                const response = await fetch(url);
+                const resultado = await response.json();
+                
+                const container = document.getElementById('resultadosBusca');
+                
+                if (tipo === 'id') {
+                    if (resultado.erro) {
+                        container.innerHTML = `
+                            <div class="nenhum-resultado">
+                                <i class="fas fa-search"></i>
+                                <p>Nenhum agendamento encontrado com ID ${termo}</p>
+                            </div>
+                        `;
+                    } else {
+                        container.innerHTML = `
+                            <div class="resultado-unico">
+                                <h3>Resultado da Busca:</h3>
+                                <div class="card-resultado">
+                                    <h4>${resultado.nome_cliente}</h4>
+                                    <p><strong>ID:</strong> ${resultado.id}</p>
+                                    <p><strong>Pet:</strong> ${resultado.nome_pet}</p>
+                                    <p><strong>Espécie:</strong> ${resultado.especie}</p>
+                                    <p><strong>Data:</strong> ${new Date(resultado.data_desejada).toLocaleDateString('pt-BR')}</p>
+                                    <p><strong>Serviços:</strong> ${resultado.servicos}</p>
+                                    <p><strong>Status:</strong> 
+                                        <span class="status ${resultado.status || 'pendente'}">
+                                            ${resultado.status === 'concluido' ? 'Concluído' : 
+                                             resultado.status === 'confirmado' ? 'Confirmado' :
+                                             resultado.status === 'cancelado' ? 'Cancelado' : 'Pendente'}
+                                        </span>
+                                    </p>
+                                    <div class="acoes-resultado">
+                                        <a href="alterar.html?id=${resultado.id}" class="btn-editar-resultado">
+                                            <i class="fas fa-edit"></i> Editar
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                } else {
+                    if (!Array.isArray(resultado) || resultado.length === 0) {
+                        container.innerHTML = `
+                            <div class="nenhum-resultado">
+                                <i class="fas fa-search"></i>
+                                <p>Nenhum agendamento encontrado com "${termo}"</p>
+                            </div>
+                        `;
+                    } else {
+                        let html = `
+                            <div class="resultados-multiplos">
+                                <h3>${resultado.length} agendamento(s) encontrado(s):</h3>
+                                <div class="lista-resultados">
+                        `;
+                        
+                        resultado.forEach(agendamento => {
+                            html += `
+                                <div class="item-resultado">
+                                    <div class="info-resultado">
+                                        <h4>${agendamento.nome_cliente}</h4>
+                                        <p><strong>ID:</strong> ${agendamento.id}</p>
+                                        <p><strong>Pet:</strong> ${agendamento.nome_pet}</p>
+                                        <p><strong>Data:</strong> ${new Date(agendamento.data_desejada).toLocaleDateString('pt-BR')}</p>
+                                        <p><strong>Status:</strong> 
+                                            <span class="status ${agendamento.status || 'pendente'}">
+                                                ${agendamento.status === 'concluido' ? 'Concluído' : 
+                                                 agendamento.status === 'confirmado' ? 'Confirmado' :
+                                                 agendamento.status === 'cancelado' ? 'Cancelado' : 'Pendente'}
+                                            </span>
+                                        </p>
+                                    </div>
+                                    <a href="alterar.html?id=${agendamento.id}" class="btn-ver-resultado">
+                                        <i class="fas fa-eye"></i> Ver
+                                    </a>
+                                </div>
+                            `;
+                        });
+                        
+                        html += `
+                                </div>
+                            </div>
+                        `;
+                        
+                        container.innerHTML = html;
+                    }
+                }
+                
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao realizar busca');
+            }
+        }
+        
+        function limparBusca() {
+            document.getElementById('termoBusca').value = '';
+            document.getElementById('resultadosBusca').innerHTML = '';
+        }
+        
+        document.getElementById('termoBusca').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                realizarBusca();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Consultar - PetSolutions</title>
+    <link rel="stylesheet" href="frontend/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container-menu-consulta">
+        <!-- Cabeçalho -->
+        <header class="cabecalho-consulta">
+            <div class="logo-container">
+                <img src="frontend/img/logo.jpg" alt="Logo PetSolutions" class="logo-consulta">
+                <div class="titulo-container">
+                    <h1><i class="fas fa-search"></i> Menu de Consultas</h1>
+                    <p class="subtitulo-consulta">Gerencie os agendamentos do sistema</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Conteúdo Principal -->
+        <main class="conteudo-consulta">
+            <div class="cartoes-opcoes">
+                <!-- Opção 1: Listar Todos -->
+                <div class="cartao-opcao">
+                    <div class="icone-opcao">
+                        <i class="fas fa-list"></i>
+                    </div>
+                    <h3>Listar Todos</h3>
+                    <p>Visualize todos os agendamentos cadastrados no sistema em uma lista completa</p>
+                    <a href="listar_todos.html" class="btn-opcao">
+                        <i class="fas fa-arrow-right"></i>
+                        Acessar Lista
+                    </a>
+                </div>
+
+                <!-- Opção 2: Buscar -->
+                <div class="cartao-opcao">
+                    <div class="icone-opcao">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Buscar</h3>
+                    <p>Encontre agendamentos específicos por ID, nome do cliente ou nome do pet</p>
+                    <a href="buscar.html" class="btn-opcao">
+                        <i class="fas fa-arrow-right"></i>
+                        Realizar Busca
+                    </a>
+                </div>
+
+                <!-- Opção 3: Alterar -->
+                <div class="cartao-opcao">
+                    <div class="icone-opcao">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3>Alterar</h3>
+                    <p>Edite informações de um agendamento existente</p>
+                    <a href="selecionar_alterar.html" class="btn-opcao">
+                        <i class="fas fa-arrow-right"></i>
+                        Selecionar para Editar
+                    </a>
+                </div>
+
+                <!-- Opção 4: Excluir -->
+                <div class="cartao-opcao">
+                    <div class="icone-opcao">
+                        <i class="fas fa-trash"></i>
+                    </div>
+                    <h3>Excluir</h3>
+                    <p>Remova agendamentos do sistema permanentemente</p>
+                    <a href="selecionar_excluir.html" class="btn-opcao">
+                        <i class="fas fa-arrow-right"></i>
+                        Selecionar para Excluir
+                    </a>
+                </div>
+            </div>
+
+            <!-- Instruções -->
+            <div class="card-instrucoes">
+                <h3><i class="fas fa-info-circle"></i> Como Funciona:</h3>
+                <ul class="lista-instrucoes">
+                    <li><strong>Listar:</strong> Mostra todos os agendamentos em uma tabela</li>
+                    <li><strong>Buscar:</strong> Localiza um agendamento específico</li>
+                    <li><strong>Alterar:</strong> Modifica dados de um agendamento existente</li>
+                    <li><strong>Excluir:</strong> Remove definitivamente um agendamento</li>
+                </ul>
+            </div>
+        </main>
+
+        <!-- Rodapé -->
+        <footer class="rodape-consulta">
+            <div class="botoes-navegacao">
+                <a href="menu_orcamento.html" class="btn-voltar-consulta">
+                    <i class="fas fa-arrow-left"></i>
+                    Voltar ao Menu Principal
+                </a>
+                
+                <button onclick="mudarModo()" class="btn-modo-consulta" title="Alternar modo claro/escuro">
+                    <i class="fas fa-moon"></i>
+                    Modo Escuro
+                </button>
+            </div>
+            
+            <div class="info-rodape">
+                <p><i class="fas fa-paw"></i> PetSolutions - Sistema de Gerenciamento de Agendamentos</p>
+                <p class="versao">© 2025 | Módulo de Consultas | v1.0.0</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function mudarModo() {
+            document.body.classList.toggle('dark-mode');
+            const icone = document.querySelector('.btn-modo-consulta i');
+            const texto = document.querySelector('.btn-modo-consulta');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icone.classList.remove('fa-moon');
+                icone.classList.add('fa-sun');
+                texto.innerHTML = '<i class="fas fa-sun"></i> Modo Claro';
+            } else {
+                icone.classList.remove('fa-sun');
+                icone.classList.add('fa-moon');
+                texto.innerHTML = '<i class="fas fa-moon"></i> Modo Escuro';
+            }
+        }
+    </script>
+</body>
+</html>

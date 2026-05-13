@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetSolutions - Cadastro</title>
+    <link rel="icon" type="image/png" href="frontend/img/logo_home.png">
+    <link rel="stylesheet" href="frontend/css/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="frontend/img/logo.jpg" alt="PetSolutions Logo" class="logo-image">
+                </div>
+                <div class="logo-text">
+                    <h1>PetSolutions</h1>
+                    <p>Saúde, Beleza e Bem-estar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <button class="btn-voltar" onclick="window.location.href='index.html'">← Voltar</button>
+
+        <div class="form-container">
+            <h1 class="page-title">PÁGINA DE CADASTRO</h1>
+            <p class="subtitle">Preencha os dados abaixo para agendar os serviços do seu pet</p>
+
+            <form id="cadastroForm">
+                <!-- SEÇÃO 1: DADOS DO CLIENTE -->
+                <div class="form-section">
+                    <h2 class="section-title">SEÇÃO 1: DADOS DO CLIENTE</h2>
+                   
+                    <div class="form-group">
+                        <label for="nomeCliente">Nome Completo *</label>
+                        <input type="text" id="nomeCliente" name="nomeCliente" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone">Telefone/Celular *</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(00) 0 0000-0000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endereco">Endereço para Entrega (se aplicável)</label>
+                        <input type="text" id="endereco" name="endereco" placeholder="Rua, número, bairro, cidade">
+                    </div>
+                </div>
+
+                <!-- SEÇÃO 2: DADOS DO PET -->
+                <div class="form-section">
+                    <h2 class="section-title">SEÇÃO 2: DADOS DO PET</h2>
+                   
+                    <div class="form-group">
+                        <label for="nomePet">Nome do Animal *</label>
+                        <input type="text" id="nomePet" name="nomePet" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Espécie *</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="especie" value="Cachorro" required>
+                                <span>Cachorro</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="especie" value="Gato">
+                                <span>Gato</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="especie" value="Outro">
+                                <span>Outro</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="outroEspecieGroup" style="display: none;">
+                        <label for="outroEspecie">Especifique a Espécie *</label>
+                        <input type="text" id="outroEspecie" name="outroEspecie" placeholder="Descreva a espécie do seu pet">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Idade *</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="idade" value="filhote" required>
+                                <span>Filhote (até 1 ano)</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="idade" value="adulto">
+                                <span>Adulto (1-7 anos)</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="idade" value="idoso">
+                                <span>Idoso (acima de 7 anos)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Serviços Desejados *</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="servicos" value="Banho Simples">
+                                <span>Banho Simples</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="servicos" value="Banho e Tosa Completo">
+                                <span>Banho e Tosa Completo</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="servicos" value="Tosa Higiênica">
+                                <span>Tosa Higiênica</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="servicos" value="Tosa da Raça">
+                                <span>Tosa da Raça/Estética</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="servicos" value="Hidratação">
+                                <span>Hidratação</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="servicos" value="Escovação Dental">
+                                <span>Escovação Dental</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="servicos" value="Limpeza de Ouvidos">
+                                <span>Limpeza de Ouvidos</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="servicos" value="Corte de Unhas">
+                                <span>Corte de Unhas</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="servicos" value="Perfume/Antipulgas">
+                                <span>Aplicação de Perfume/Antipulgas</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dataDesejada">Data Desejada *</label>
+                            <input type="date" id="dataDesejada" name="dataDesejada" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="horario">Horário Preferencial *</label>
+                            <select id="horario" name="horario" required>
+                                <option value="">Selecione</option>
+                                <option value="08:00:00">Manhã (8h-12h)</option>
+                                <option value="13:00:00">Tarde (13h-18h)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEÇÃO 3: INFORMAÇÕES IMPORTANTES -->
+                <div class="form-section">
+                    <h2 class="section-title">SEÇÃO 3: INFORMAÇÕES IMPORTANTES</h2>
+                   
+                    <div class="form-group">
+                        <label>Comportamento do animal durante o banho/tosa *</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="comportamento" value="Calmo" required>
+                                <span>Calmo</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="comportamento" value="Agitado">
+                                <span>Agitado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="comportamento" value="Medroso">
+                                <span>Medroso</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="comportamento" value="Agressivo">
+                                <span>Agressivo</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="observacoes">Observações/Instruções Especiais</label>
+                        <textarea id="observacoes" name="observacoes" rows="5" placeholder="Descreva qualquer informação importante sobre seu pet"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Retirada do animal *</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="retirada" value="Buscarei pessoalmente" required>
+                                <span>Buscarei pessoalmente</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="retirada" value="Entregar em casa">
+                                <span>Entregar em casa</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Enviar Cadastro</button>
+                    <button type="reset" class="btn-reset">Limpar Formulário</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2024 PetSolutions - Todos os direitos reservados | Onde seu pet encontra a solução perfeita 🐾</p>
+    </div>
+
+    <script>
+        document.querySelectorAll('input[name="especie"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const outroGroup = document.getElementById('outroEspecieGroup');
+                const outroInput = document.getElementById('outroEspecie');
+               
+                if (this.value === 'Outro') {
+                    outroGroup.style.display = 'block';
+                    outroInput.required = true;
+                } else {
+                    outroGroup.style.display = 'none';
+                    outroInput.required = false;
+                    outroInput.value = '';
+                }
+            });
+        });
+
+        document.getElementById('telefone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.substring(0, 11);
+            
+            if (value.length > 10) {
+                value = value.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+            } else if (value.length > 6) {
+                value = value.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+            } else if (value.length > 2) {
+                value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+            } else if (value.length > 0) {
+                value = value.replace(/^(\d*)/, '($1');
+            }
+            
+            e.target.value = value;
+        });
+
+        document.getElementById('cadastroForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const checkboxes = document.querySelectorAll('input[name="servicos"]:checked');
+            if (checkboxes.length === 0) {
+                alert('Por favor, selecione pelo menos um serviço desejado.');
+                return false;
+            }
+            
+            let especie = document.querySelector('input[name="especie"]:checked').value;
+            if (especie === 'Outro') {
+                especie = document.getElementById('outroEspecie').value;
+                if (!especie.trim()) {
+                    alert('Por favor, especifique a espécie do pet.');
+                    return false;
+                }
+            }
+            
+            const dados = {
+                nome_cliente: document.getElementById('nomeCliente').value.trim(),
+                telefone: document.getElementById('telefone').value.trim(),
+                endereco: document.getElementById('endereco').value.trim() || null,
+                nome_pet: document.getElementById('nomePet').value.trim(),
+                especie: especie,
+                idade: document.querySelector('input[name="idade"]:checked').value,
+                servicos: Array.from(checkboxes).map(cb => cb.value).join(', '),
+                data_desejada: document.getElementById('dataDesejada').value + 'T' + document.getElementById('horario').value,
+                comportamento: document.querySelector('input[name="comportamento"]:checked').value,
+                observacoes: document.getElementById('observacoes').value.trim() || null,
+                retirada: document.querySelector('input[name="retirada"]:checked').value,
+                status: 'pendente'
+            };
+            
+            if (!dados.nome_cliente || !dados.telefone || !dados.nome_pet || !dados.especie || 
+                !dados.idade || !dados.data_desejada || !dados.comportamento || !dados.retirada) {
+                alert('Por favor, preencha todos os campos obrigatórios (*).');
+                return false;
+            }
+            
+            try {
+                const submitBtn = document.querySelector('.btn-submit');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Enviando...';
+                submitBtn.disabled = true;
+                
+                const response = await fetch('http://localhost:3000/cadastrar', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(dados)
+                });
+                
+                const resultado = await response.json();
+                
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                
+                if (resultado.sucesso) {
+                    alert('✅ Cadastro realizado com sucesso!\nID do agendamento: ' + resultado.id);
+                    window.location.href = 'obrigado.html';
+                } else {
+                    alert('❌ Erro ao cadastrar: ' + (resultado.erro || 'Erro desconhecido'));
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('❌ Erro de conexão com o servidor. Verifique se o backend está rodando.');
+                
+                const submitBtn = document.querySelector('.btn-submit');
+                submitBtn.textContent = 'Enviar Cadastro';
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

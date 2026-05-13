@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Selecionar para Excluir - PetSolutions</title>
+    <link rel="stylesheet" href="frontend/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container-selecao">
+        <h1><i class="fas fa-trash"></i> Selecionar Agendamento para Excluir</h1>
+        
+        <div class="aviso-exclusao">
+            <p><i class="fas fa-exclamation-triangle"></i> Atenção: A exclusão é permanente e não pode ser desfeita.</p>
+        </div>
+        
+        <!-- Lista de Agendamentos -->
+        <div class="lista-selecao" id="listaAgendamentos">
+            <!-- Os agendamentos serão carregados aqui via JavaScript -->
+        </div>
+        
+        <div class="botoes-acao-selecao">
+            <a href="menu_consultar.html" class="btn-voltar-selecao">
+                <i class="fas fa-arrow-left"></i>
+                Voltar ao Menu
+            </a>
+            
+            <button onclick="carregarAgendamentos()" class="btn-atualizar-selecao">
+                <i class="fas fa-sync-alt"></i>
+                Atualizar Lista
+            </button>
+        </div>
+        
+        <footer>
+            <p><i class="fas fa-paw"></i> PetSolutions - Exclusão de Agendamentos</p>
+        </footer>
+    </div>
+
+    <script>
+        async function carregarAgendamentos() {
+            try {
+                const response = await fetch('http://localhost:3000/listar');
+                const agendamentos = await response.json();
+                
+                const lista = document.getElementById('listaAgendamentos');
+                lista.innerHTML = '';
+                
+                if (agendamentos.length === 0) {
+                    lista.innerHTML = `
+                        <div class="nenhum-registro">
+                            <i class="fas fa-inbox"></i>
+                            <p>Nenhum agendamento encontrado</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                agendamentos.forEach(agendamento => {
+                    const item = document.createElement('div');
+                    item.className = 'item-selecao';
+                    item.innerHTML = `
+                        <div class="info-agendamento">
+                            <span class="id-agendamento">#${agendamento.id}</span>
+                            <h4>${agendamento.nome_cliente}</h4>
+                            <p><i class="fas fa-paw"></i> ${agendamento.nome_pet}</p>
+                            <p><i class="fas fa-calendar"></i> ${new Date(agendamento.data_desejada).toLocaleDateString('pt-BR')}</p>
+                        </div>
+                        <button onclick="confirmarExclusao(${agendamento.id}, '${agendamento.nome_cliente}')" class="btn-excluir-item">
+                            <i class="fas fa-trash"></i>
+                            Excluir
+                        </button>
+                    `;
+                    lista.appendChild(item);
+                });
+                
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao carregar agendamentos');
+            }
+        }
+        
+        async function confirmarExclusao(id, nome) {
+            if (confirm(`Tem certeza que deseja excluir o agendamento de ${nome} (ID: ${id})?\nEsta ação não pode ser desfeita.`)) {
+                try {
+                    const response = await fetch(`http://localhost:3000/excluir/${id}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    const resultado = await response.json();
+                    
+                    if (resultado.sucesso) {
+                        alert('Agendamento excluído com sucesso!');
+                        carregarAgendamentos();
+                    } else {
+                        alert('Erro ao excluir agendamento: ' + resultado.erro);
+                    }
+                } catch (error) {
+                    console.error('Erro:', error);
+                    alert('Erro ao excluir agendamento');
+                }
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', carregarAgendamentos);
+    </script>
+</body>
+</html>

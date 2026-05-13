@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Alterar Agendamento - PetSolutions</title>
+    <link rel="stylesheet" href="frontend/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container-alterar">
+        <h1><i class="fas fa-edit"></i> Alterar Agendamento</h1>
+        
+        <div class="formulario-alterar">
+            <form id="formAlterar">
+                <!-- Campos do formulário serão carregados via JS -->
+            </form>
+        </div>
+        
+        <div class="botoes-alterar">
+            <button type="button" onclick="salvarAlteracoes()" class="btn-salvar">
+                <i class="fas fa-save"></i> Salvar Alterações
+            </button>
+            <a href="selecionar_alterar.html" class="btn-cancelar">
+                <i class="fas fa-times"></i> Cancelar
+            </a>
+        </div>
+    </div>
+
+    <script>
+        async function carregarAgendamento() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+            
+            if (!id) {
+                alert('ID do agendamento não especificado');
+                window.location.href = 'selecionar_alterar.html';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`http://localhost:3000/listar/id/${id}`);
+                const agendamento = await response.json();
+                
+                if (agendamento.erro) {
+                    alert(agendamento.erro);
+                    window.location.href = 'selecionar_alterar.html';
+                    return;
+                }
+                
+                // Extrai data e hora separadamente
+                let dataParte = '';
+                let horaParte = '';
+                
+                if (agendamento.data_desejada) {
+                    const dataHora = new Date(agendamento.data_desejada);
+                    if (!isNaN(dataHora)) {
+                        // Formato para input date: YYYY-MM-DD
+                        dataParte = dataHora.toISOString().split('T')[0];
+                        // Formato para input time: HH:MM
+                        horaParte = String(dataHora.getHours()).padStart(2, '0') + ':' + 
+                                    String(dataHora.getMinutes()).padStart(2, '0');
+                    }
+                }
+                
+                const form = document.getElementById('formAlterar');
+                form.innerHTML = `
+                    <input type="hidden" id="id" value="${agendamento.id}">
+                    
+                    <!-- DADOS DO CLIENTE -->
+                    <h3 class="secao-titulo"><i class="fas fa-user"></i> Dados do Cliente</h3>
+                    
+                    <div class="grupo-form">
+                        <label for="nome_cliente">Nome do Cliente *</label>
+                        <input type="text" id="nome_cliente" value="${agendamento.nome_cliente || ''}" required>
+                    </div>
+                    
+                    <div class="grupo-form">
+                        <label for="telefone">Telefone *</label>
+                        <input type="tel" id="telefone" value="${agendamento.telefone || ''}" required>
+                    </div>
+                    
+                    <div class="grupo-form">
+                        <label for="endereco">Endereço</label>
+                        <textarea id="endereco" rows="2">${agendamento.endereco || ''}</textarea>
+                    </div>
+                    
+                    <!-- DADOS DO PET -->
+                    <h3 class="secao-titulo"><i class="fas fa-paw"></i> Dados do Pet</h3>
+                    
+                    <div class="grupo-form">
+                        <label for="nome_pet">Nome do Pet *</label>
+                        <input type="text" id="nome_pet" value="${agendamento.nome_pet || ''}" required>
+                    </div>
+                    
+                    <div class="grupo-form">
+                        <label for="especie">Espécie *</label>
+                        <select id="especie" required>
+                            <option value="Cachorro" ${agendamento.especie === 'Cachorro' ? 'selected' : ''}>Cachorro</option>
+                            <option value="Gato" ${agendamento.especie === 'Gato' ? 'selected' : ''}>Gato</option>
+                            <option value="Coelho" ${agendamento.especie === 'Coelho' ? 'selected' : ''}>Coelho</option>
+                            <option value="Ave" ${agendamento.especie === 'Ave' ? 'selected' : ''}>Ave</option>
+                            <option value="Outro" ${agendamento.especie === 'Outro' ? 'selected' : ''}>Outro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grupo-form">
+                        <label for="idade">Idade do Pet *</label>
+                        <select id="idade" required>
+                            <option value="filhote" ${agendamento.idade === 'filhote' ? 'selected' : ''}>Filhote (até 1 ano)</option>
+                            <option value="adulto" ${agendamento.idade === 'adulto' ? 'selected' : ''}>Adulto (1-7 anos)</option>
+                            <option value="idoso" ${agendamento.idade === 'idoso' ? 'selected' : ''}>Idoso (acima de 7 anos)</option>
+                        </select>
+                    </div>
+                    
+                    <!-- SERVIÇOS -->
+                    <h3 class="secao-titulo"><i class="fas fa-concierge-bell"></i> Serviços</h3>
+                    
+                    <div class="grupo-form">
+                        <label for="servicos">Serviços Solicitados</label>
+                        <textarea id="servicos" rows="3" placeholder="Ex: Banho e Tosa Completo, Corte de Unhas, etc.">${agendamento.servicos || ''}</textarea>
+                    </div>
+                    
+                    <!-- DATA E HORA SEPARADOS -->
+                    <div class="grupo-duplo">
+                        <div class="grupo-form">
+                            <label for="data_agendamento">Data Desejada *</label>
+                            <input type="date" id="data_agendamento" value="${dataParte}" required>
+                        </div>
+                        
+                        <div class="grupo-form">
+                            <label for="hora_agendamento">Horário Desejado *</label>
+                            <select id="hora_agendamento" required>
+                                <option value="">Selecione um horário</option>
+                                ${gerarOpcoesHorario(horaParte)}
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- INFORMAÇÕES IMPORTANTES -->
+                    <h3 class="secao-titulo"><i class="fas fa-exclamation-circle"></i> Informações Importantes</h3>
+                    
+                    <div class="grupo-form">
+                        <label for="comportamento">Comportamento do Pet *</label>
+                        <select id="comportamento" required>
+                            <option value="Calmo" ${agendamento.comportamento === 'Calmo' ? 'selected' : ''}>Calmo</option>
+                            <option value="Agitado" ${agendamento.comportamento === 'Agitado' ? 'selected' : ''}>Agitado</option>
+                            <option value="Medroso" ${agendamento.comportamento === 'Medroso' ? 'selected' : ''}>Medroso</option>
+                            <option value="Agressivo" ${agendamento.comportamento === 'Agressivo' ? 'selected' : ''}>Agressivo</option>
+                            <option value="Dócil" ${agendamento.comportamento === 'Dócil' ? 'selected' : ''}>Dócil</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grupo-form">
+                        <label for="observacoes">Observações Especiais</label>
+                        <textarea id="observacoes" rows="3" placeholder="Alergias, medicamentos, cuidados especiais, etc.">${agendamento.observacoes || ''}</textarea>
+                    </div>
+                    
+                    <div class="grupo-form">
+                        <label for="retirada">Forma de Retirada *</label>
+                        <select id="retirada" required>
+                            <option value="Buscarei pessoalmente" ${agendamento.retirada === 'Buscarei pessoalmente' ? 'selected' : ''}>Buscarei pessoalmente</option>
+                            <option value="Entregar em casa" ${agendamento.retirada === 'Entregar em casa' ? 'selected' : ''}>Entregar em casa</option>
+                            <option value="Indiferente" ${agendamento.retirada === 'Indiferente' ? 'selected' : ''}>Indiferente</option>
+                        </select>
+                    </div>
+                    
+                    <!-- STATUS -->
+                    <h3 class="secao-titulo"><i class="fas fa-info-circle"></i> Status do Agendamento</h3>
+                    
+                    <div class="grupo-form">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="pendente" ${agendamento.status === 'pendente' ? 'selected' : ''}>Pendente</option>
+                            <option value="confirmado" ${agendamento.status === 'confirmado' ? 'selected' : ''}>Confirmado</option>
+                            <option value="cancelado" ${agendamento.status === 'cancelado' ? 'selected' : ''}>Cancelado</option>
+                            <option value="concluido" ${agendamento.status === 'concluido' ? 'selected' : ''}>Concluído</option>
+                        </select>
+                    </div>
+                `;
+                
+                // Define a data mínima como hoje
+                const hoje = new Date().toISOString().split('T')[0];
+                document.getElementById('data_agendamento').min = hoje;
+                
+                // Aplica máscara ao telefone
+                aplicarMascaraTelefone();
+                
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao carregar agendamento');
+            }
+        }
+        
+        function gerarOpcoesHorario(horaSelecionada) {
+            const horarios = [];
+            const horasValidas = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+            
+            for (const hora of horasValidas) {
+                const selected = hora === horaSelecionada ? 'selected' : '';
+                horarios.push(`<option value="${hora}" ${selected}>${hora}</option>`);
+            }
+            
+            return horarios.join('');
+        }
+        
+        function aplicarMascaraTelefone() {
+            const telefoneInput = document.getElementById('telefone');
+            if (!telefoneInput) return;
+            
+            telefoneInput.addEventListener('input', function(e) {
+                let valor = e.target.value.replace(/\D/g, '');
+                
+                if (valor.length > 11) {
+                    valor = valor.substring(0, 11);
+                }
+                
+                if (valor.length <= 10) {
+                    // Formato: (XX) XXXX-XXXX
+                    valor = valor.replace(/^(\d{2})(\d{4})(\d{4})$/, '($1) $2-$3');
+                } else if (valor.length === 11) {
+                    // Formato: (XX) XXXXX-XXXX
+                    valor = valor.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+                }
+                
+                e.target.value = valor;
+            });
+        }
+        
+        async function salvarAlteracoes() {
+            // Validação de campos obrigatórios
+            const camposObrigatorios = [
+                'nome_cliente',
+                'telefone',
+                'nome_pet',
+                'especie',
+                'idade',
+                'data_agendamento',
+                'hora_agendamento',
+                'comportamento',
+                'retirada'
+            ];
+            
+            for (const campoId of camposObrigatorios) {
+                const campo = document.getElementById(campoId);
+                if (!campo || !campo.value.trim()) {
+                    const label = campo ? campo.previousElementSibling.textContent.replace(' *', '') : campoId;
+                    alert(`O campo "${label}" é obrigatório!`);
+                    if (campo) campo.focus();
+                    return;
+                }
+            }
+            
+            // Validação do telefone
+            const telefone = document.getElementById('telefone').value.replace(/\D/g, '');
+            if (telefone.length < 10 || telefone.length > 11) {
+                alert('Por favor, insira um telefone válido com DDD (10 ou 11 dígitos)');
+                document.getElementById('telefone').focus();
+                return;
+            }
+            
+            // Validação da data
+            const dataInput = document.getElementById('data_agendamento').value;
+            const horaInput = document.getElementById('hora_agendamento').value;
+            
+            const dataSelecionada = new Date(dataInput + 'T' + horaInput);
+            const hoje = new Date();
+            
+            // Remove os minutos/segundos para comparação justa
+            hoje.setHours(0, 0, 0, 0);
+            const dataComparacao = new Date(dataSelecionada);
+            dataComparacao.setHours(0, 0, 0, 0);
+            
+            // Permite agendar para hoje (mas não para horas passadas de hoje)
+            if (dataComparacao < hoje) {
+                alert('Não é possível agendar para datas passadas');
+                return;
+            }
+            
+            // Se for hoje, verifica se a hora não é passada
+            if (dataComparacao.getTime() === hoje.getTime()) {
+                const agora = new Date();
+                const horaAtual = agora.getHours();
+                const minutoAtual = agora.getMinutes();
+                const [horaSelecionada, minutoSelecionado] = horaInput.split(':').map(Number);
+                
+                if (horaSelecionada < horaAtual || 
+                    (horaSelecionada === horaAtual && minutoSelecionado < minutoAtual)) {
+                    alert('Não é possível agendar para horários que já passaram hoje');
+                    return;
+                }
+            }
+            
+            // Prepara os dados para enviar
+            const dados = {
+                id: document.getElementById('id').value,
+                nome_cliente: document.getElementById('nome_cliente').value.trim(),
+                telefone: telefone,
+                endereco: document.getElementById('endereco').value.trim(),
+                nome_pet: document.getElementById('nome_pet').value.trim(),
+                especie: document.getElementById('especie').value,
+                idade: document.getElementById('idade').value,
+                servicos: document.getElementById('servicos').value.trim(),
+                data_desejada: dataInput + ' ' + horaInput + ':00',
+                comportamento: document.getElementById('comportamento').value,
+                observacoes: document.getElementById('observacoes').value.trim(),
+                retirada: document.getElementById('retirada').value,
+                status: document.getElementById('status').value
+            };
+            
+            console.log('Dados a serem enviados:', dados); // Para debug
+            
+            // Confirmação antes de salvar
+            if (!confirm('Deseja salvar as alterações?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`http://localhost:3000/alterar/${dados.id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(dados)
+                });
+                
+                const resultado = await response.json();
+                
+                if (resultado.sucesso) {
+                    alert('Agendamento atualizado com sucesso!');
+                    window.location.href = 'selecionar_alterar.html';
+                } else {
+                    alert('Erro ao atualizar: ' + (resultado.erro || 'Erro desconhecido'));
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao conectar com o servidor. Verifique se a API está rodando.');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', carregarAgendamento);
+    </script>
+</body>
+</html>

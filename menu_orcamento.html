@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu do Sistema - PetSolutions</title>
+    <link rel="stylesheet" href="frontend/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container-menu">
+        <img src="frontend/img/logo.jpg" alt="Logo" class="logo-menu">
+        
+        <h1><i class="fas fa-clipboard-list"></i> Menu do Sistema</h1>
+        <p class="instrucao">Selecione o que deseja realizar</p>
+        
+        <div class="botoes-menu">
+            <a href="cadastro.html" class="btn-menu">
+                <i class="fas fa-plus-circle"></i> Cadastrar Agendamento
+            </a>
+            <a href="menu_consultar.html" class="btn-menu">
+                <i class="fas fa-search"></i> Consultar/Editar
+            </a>
+            <a href="index.html" class="btn-menu secundario">
+                <i class="fas fa-home"></i> Página Inicial
+            </a>
+        </div>
+        
+        <button onclick="mudarModo()" class="btn-modo">
+            <i class="fas fa-moon"></i> Modo Escuro
+        </button>
+        
+        <footer>
+            <p><i class="fas fa-paw"></i> PetSolutions - Sistema de Agendamentos</p>
+            <p class="versao">v1.0.0</p>
+        </footer>
+    </div>
+
+    <script>
+        function mudarModo() {
+            document.body.classList.toggle('dark-mode');
+            const icone = document.querySelector('.btn-modo i');
+            const btn = document.querySelector('.btn-modo');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icone.classList.remove('fa-moon');
+                icone.classList.add('fa-sun');
+                btn.innerHTML = '<i class="fas fa-sun"></i> Modo Claro';
+            } else {
+                icone.classList.remove('fa-sun');
+                icone.classList.add('fa-moon');
+                btn.innerHTML = '<i class="fas fa-moon"></i> Modo Escuro';
+            }
+        }
+    </script>
+</body>
+</html>

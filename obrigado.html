@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Obrigado! | PetSolutions</title>
+    <link rel="stylesheet" href="frontend/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="pagina-sucesso">
+        <div class="conteudo-sucesso">
+            <div class="sucesso-icone">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1>Agendamento Realizado com Sucesso!</h1>
+            <p class="mensagem-sucesso">
+                Recebemos sua solicitação com sucesso. Em breve entraremos em contato para confirmação.
+            </p>
+            
+            <div class="sucesso-detalhes">
+                <p><i class="fas fa-clock"></i> Você será redirecionado automaticamente</p>
+            </div>
+            
+            <div class="sucesso-acoes">
+                <a href="cadastro.html" class="btn-sucesso">
+                    <i class="fas fa-plus"></i> Novo Agendamento
+                </a>
+                <a href="index.html" class="btn-sucesso secundario">
+                    <i class="fas fa-home"></i> Página Inicial
+                </a>
+            </div>
+            
+            <p class="sucesso-redirecionamento">
+                Redirecionando em <span id="contador">10</span> segundos...
+            </p>
+        </div>
+        
+        <footer>
+            <p><i class="fas fa-paw"></i> PetSolutions - Sistema de Agendamentos</p>
+            <button onclick="mudarModo()" class="btn-modo">
+                <i class="fas fa-moon"></i>
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        function mudarModo() {
+            document.body.classList.toggle('dark-mode');
+            const icone = document.querySelector('.btn-modo i');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icone.classList.remove('fa-moon');
+                icone.classList.add('fa-sun');
+            } else {
+                icone.classList.remove('fa-sun');
+                icone.classList.add('fa-moon');
+            }
+        }
+        
+        let contador = 10;
+        const elementoContador = document.getElementById('contador');
+        const intervalo = setInterval(() => {
+            contador--;
+            elementoContador.textContent = contador;
+            
+            if (contador <= 0) {
+                clearInterval(intervalo);
+                window.location.href = 'index.html';
+            }
+        }, 1000);
+        
+        document.querySelectorAll('.btn-sucesso').forEach(btn => {
+            btn.addEventListener('click', () => {
+                clearInterval(intervalo);
+                elementoContador.textContent = '0';
+            });
+        });
+    </script>
+</body>
+</html>
